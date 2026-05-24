@@ -17,8 +17,8 @@ import com.kamalbramwell.dating.user.data.generateMCSamples
 import com.kamalbramwell.dating.user.data.generateShortResponseSamples
 import com.kamalbramwell.dating.utils.ComposeTest
 import com.kamalbramwell.dating.utils.UiText
-import org.junit.Assert.assertEquals
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class OnboardingScreenTest : ComposeTest() {
 
