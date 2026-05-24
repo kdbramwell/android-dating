@@ -7,8 +7,6 @@ import androidx.navigation.testing.TestNavHostController
 import com.kamalbramwell.dating.R
 import com.kamalbramwell.dating.navigation.graphs.registration.Registration
 import com.kamalbramwell.dating.utils.ComposeTest
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -17,11 +15,7 @@ import org.junit.Test
 /**
  * Checks that the navigation flows during registration/login are correct.
  */
-@HiltAndroidTest
 class RegistrationGraphTest : ComposeTest() {
-
-    @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
 
     lateinit var navController: TestNavHostController
 
