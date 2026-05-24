@@ -22,7 +22,7 @@ class LoginUseCase(
         }
 }
 
-class CreateAccountUseCase @Inject constructor(
+class CreateAccountUseCase(
     private val dataSource: AuthDataSource
 ) : AuthUseCase {
 
