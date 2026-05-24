@@ -62,6 +62,10 @@ object Libs {
         const val HiltKapt = "com.google.dagger:hilt-android-compiler:${Versions.Plugins.Hilt}"
         const val HiltNavigationCompose = "androidx.hilt:hilt-navigation-compose:1.0.0"
         const val HiltTest = "com.google.dagger:hilt-android-testing:${Versions.Plugins.Hilt}"
+
+        private const val KoinVersion = "3.4.3"
+        const val KoinAndroid = "io.insert-koin:koin-android:$KoinVersion"
+        const val KoinCompose = "io.insert-koin:koin-androidx-compose:$KoinVersion"
     }
 
     object Data {
