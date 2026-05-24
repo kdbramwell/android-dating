@@ -4,7 +4,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kamalbramwell.dating.R
-import com.kamalbramwell.dating.di.DefaultDispatcher
 import com.kamalbramwell.dating.onboarding.model.MultipleChoice
 import com.kamalbramwell.dating.onboarding.model.MultipleChoiceOption
 import com.kamalbramwell.dating.onboarding.model.MultipleChoiceQuestion
@@ -12,13 +11,11 @@ import com.kamalbramwell.dating.onboarding.model.Question
 import com.kamalbramwell.dating.onboarding.model.ShortResponseQuestion
 import com.kamalbramwell.dating.user.data.UserProfileDataSource
 import com.kamalbramwell.dating.utils.UiText
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class OnboardingState(
     val questions: List<Question> = listOf(),
@@ -27,10 +24,9 @@ data class OnboardingState(
     val navigateToNext: Boolean = false,
 )
 
-@HiltViewModel
-class OnboardingViewModel @Inject constructor(
+class OnboardingViewModel(
     dataSource: UserProfileDataSource,
-    @DefaultDispatcher private val dispatcher: CoroutineDispatcher
+    private val dispatcher: CoroutineDispatcher
 ): ViewModel() {
     private val userBuilder = dataSource.newUserFromOnboarding()
     private var questions = userBuilder.onboardingQuestions
