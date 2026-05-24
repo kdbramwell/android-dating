@@ -11,15 +11,11 @@ import com.kamalbramwell.dating.auth.data.AuthDataSource.Exceptions.AccountNotFo
 import com.kamalbramwell.dating.auth.data.AuthDataSource.Exceptions.IncorrectPasswordException
 import com.kamalbramwell.dating.auth.data.AuthDataSource.Exceptions.LoginFailedException
 import com.kamalbramwell.dating.auth.model.AccountData
-import com.kamalbramwell.dating.di.IoDispatcher
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.util.UUID
-import javax.inject.Inject
-import javax.inject.Singleton
 
 interface AuthDataSource {
     val isLoggedIn: Flow<Boolean>
@@ -40,10 +36,9 @@ interface AuthDataSource {
 /**
  * Uses [DataStore] to persist account data.
  */
-@Singleton
-class LocalAuthDataSource @Inject constructor(
-    @ApplicationContext private val context: Context,
-    @IoDispatcher private val dispatcher: CoroutineDispatcher
+class LocalAuthDataSource(
+    private val context: Context,
+    private val dispatcher: CoroutineDispatcher
 ): AuthDataSource {
 
     private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(dataStoreName)
