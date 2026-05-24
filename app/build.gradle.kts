@@ -102,6 +102,7 @@ dependencies {
     testImplementation(Libs.Test.CoroutinesTest)
     testImplementation(Libs.Test.KotlinTest)
     testImplementation(Libs.Test.TestJunit)
+    androidTestImplementation(Libs.Test.KotlinTest)
     androidTestImplementation(Libs.Test.AndroidTestJunit)
     androidTestImplementation(Libs.Test.AndroidTestEspresso)
 }
