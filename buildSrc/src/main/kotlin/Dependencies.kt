@@ -73,6 +73,7 @@ object Libs {
     }
 
     object Test {
+        const val KotlinTest = "org.jetbrains.kotlin:kotlin-test:${Versions.Plugins.Kotlin}"
         const val TestJunit = "junit:junit:4.13.2"
         const val AndroidTestJunit = "androidx.test.ext:junit:1.1.5"
         const val AndroidTestEspresso = "androidx.test.espresso:espresso-core:3.5.1"
