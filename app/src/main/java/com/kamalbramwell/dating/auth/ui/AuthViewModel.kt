@@ -5,17 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kamalbramwell.dating.R
 import com.kamalbramwell.dating.auth.data.AuthUseCase
-import com.kamalbramwell.dating.di.Create
-import com.kamalbramwell.dating.di.IoDispatcher
-import com.kamalbramwell.dating.di.Login
 import com.kamalbramwell.dating.utils.UiText
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class RegistrationState(
     val heading: UiText? = null,
@@ -28,20 +23,18 @@ data class RegistrationState(
     val registrationSuccessful: Boolean = false,
 )
 
-@HiltViewModel
-class CreateAccountViewModel @Inject constructor(
-    @Create private val authUseCase: AuthUseCase,
-    @IoDispatcher private val dispatcher: CoroutineDispatcher
+class CreateAccountViewModel(
+    authUseCase: AuthUseCase,
+    dispatcher: CoroutineDispatcher
 ) : AuthViewModel(
     UiText.StringResource(R.string.registration_create_account_heading),
     authUseCase,
     dispatcher
 )
 
-@HiltViewModel
-class LoginViewModel @Inject constructor(
-    @Login private val authUseCase: AuthUseCase,
-    @IoDispatcher private val dispatcher: CoroutineDispatcher
+class LoginViewModel(
+    authUseCase: AuthUseCase,
+    dispatcher: CoroutineDispatcher
 ) : AuthViewModel(
     UiText.StringResource(R.string.registration_login_heading),
     authUseCase,
