@@ -1,6 +1,6 @@
 package com.kamalbramwell.dating.navigation.graphs.registration
 
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -33,7 +33,7 @@ fun NavGraphBuilder.registrationGraph(
 
         composable(route = Registration.Create.route) {
             AuthScreen(
-                viewModel = hiltViewModel<CreateAccountViewModel>(),
+                viewModel = koinViewModel<CreateAccountViewModel>(),
                 onNavigateNext = navController::navigateToOnboarding,
                 onCancelClicked = navController::navigateUp
             )
@@ -41,7 +41,7 @@ fun NavGraphBuilder.registrationGraph(
 
         composable(route = Registration.Login.route) {
             AuthScreen(
-                viewModel = hiltViewModel<LoginViewModel>(),
+                viewModel = koinViewModel<LoginViewModel>(),
                 onNavigateNext = navController::navigateToHome,
                 onCancelClicked = navController::navigateUp
             )
@@ -49,7 +49,7 @@ fun NavGraphBuilder.registrationGraph(
 
         composable(route = Registration.Onboarding.route) {
             OnboardingScreen(
-                viewModel = hiltViewModel(),
+                viewModel = koinViewModel(),
                 onNavigateNext = navController::navigateToHome
             )
         }

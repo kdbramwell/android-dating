@@ -4,7 +4,7 @@ plugins {
     id("com.android.application")
     kotlin("android")
     kotlin("kapt")
-    id("com.google.dagger.hilt.android")
+//    id("com.google.dagger.hilt.android")
 }
 
 
@@ -63,13 +63,15 @@ dependencies {
     implementation(Libs.Core.Ktx)
     implementation(Libs.Core.LifecycleRuntime)
 
-    implementation(Libs.DI.Hilt)
-    implementation(Libs.DI.HiltNavigationCompose)
-    testImplementation(Libs.DI.HiltTest)
-    androidTestImplementation(Libs.DI.HiltTest)
-    kapt(Libs.DI.HiltKapt)
-    kaptTest(Libs.DI.HiltKapt)
-    kaptAndroidTest(Libs.DI.HiltKapt)
+    implementation(Libs.DI.KoinAndroid)
+    implementation(Libs.DI.KoinCompose)
+//    implementation(Libs.DI.Hilt)
+//    implementation(Libs.DI.HiltNavigationCompose)
+//    testImplementation(Libs.DI.HiltTest)
+//    androidTestImplementation(Libs.DI.HiltTest)
+//    kapt(Libs.DI.HiltKapt)
+//    kaptTest(Libs.DI.HiltKapt)
+//    kaptAndroidTest(Libs.DI.HiltKapt)
 
     val composeBom = platform(ComposeBomPlatform)
     implementation(composeBom)

@@ -3,13 +3,12 @@ package com.kamalbramwell.dating.auth.data
 import com.kamalbramwell.dating.auth.data.AuthDataSource.Exceptions.AccountNotFoundException
 import com.kamalbramwell.dating.utils.isEmail
 import com.kamalbramwell.dating.utils.isPhoneNumber
-import javax.inject.Inject
 
 interface AuthUseCase {
     suspend fun submit(account: String, password: String): Result<Boolean>
 }
 
-class LoginUseCase @Inject constructor(
+class LoginUseCase(
     private val dataSource: AuthDataSource
 ) : AuthUseCase {
 
@@ -23,7 +22,7 @@ class LoginUseCase @Inject constructor(
         }
 }
 
-class CreateAccountUseCase @Inject constructor(
+class CreateAccountUseCase(
     private val dataSource: AuthDataSource
 ) : AuthUseCase {
 

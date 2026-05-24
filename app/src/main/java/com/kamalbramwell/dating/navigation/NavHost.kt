@@ -4,7 +4,7 @@ import android.util.Log
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -34,7 +34,7 @@ fun DatingNavHost(
         composable(route = "splash") {
             navBarHandler.hide()
             SplashScreen(
-                viewModel = hiltViewModel(),
+                viewModel = koinViewModel(),
                 onNavigateToRegistration = {
                     navController.navigateSingleTopTo(Registration.route)
                 },
