@@ -4,10 +4,10 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.kamalbramwell.dating.auth.data.AuthUseCase
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Before
-import org.junit.Test
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class AuthViewModelTest {
 
@@ -19,7 +19,7 @@ class AuthViewModelTest {
             Result.success(true)
     }
 
-    @Before
+    @BeforeTest
     fun setUp() {
         viewModel = LoginViewModel(
             dummyUseCase,
