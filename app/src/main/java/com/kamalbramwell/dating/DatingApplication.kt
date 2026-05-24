@@ -1,7 +1,19 @@
 package com.kamalbramwell.dating
 
 import android.app.Application
-import dagger.hilt.android.HiltAndroidApp
+import com.kamalbramwell.dating.di.appModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.android.ext.koin.androidLogger
+import org.koin.core.context.startKoin
 
-@HiltAndroidApp
-class DatingApplication : Application()
+class DatingApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+
+        startKoin {
+            androidLogger()
+            androidContext(this@DatingApplication)
+            modules(appModule)
+        }
+    }
+}
