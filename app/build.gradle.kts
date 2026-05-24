@@ -100,7 +100,9 @@ dependencies {
     implementation(Libs.Data.DataStore)
 
     testImplementation(Libs.Test.CoroutinesTest)
+    testImplementation(kotlin("test"))
     testImplementation(Libs.Test.TestJunit)
+    androidTestImplementation(kotlin("test"))
     androidTestImplementation(Libs.Test.AndroidTestJunit)
     androidTestImplementation(Libs.Test.AndroidTestEspresso)
 }

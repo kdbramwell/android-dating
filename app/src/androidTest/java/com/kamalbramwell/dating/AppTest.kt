@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import com.kamalbramwell.dating.splash.SplashScreenTestTag
 import org.junit.Rule
-import org.junit.Test
+import kotlin.test.Test
 
 /**
  * Checks that the navigation flows in the app are correct.

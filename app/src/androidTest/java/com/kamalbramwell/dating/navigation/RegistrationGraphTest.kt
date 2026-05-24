@@ -7,10 +7,9 @@ import androidx.navigation.testing.TestNavHostController
 import com.kamalbramwell.dating.R
 import com.kamalbramwell.dating.navigation.graphs.registration.Registration
 import com.kamalbramwell.dating.utils.ComposeTest
-import org.junit.Assert.assertEquals
-import org.junit.Before
-import org.junit.Rule
-import org.junit.Test
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 /**
  * Checks that the navigation flows during registration/login are correct.
@@ -19,7 +18,7 @@ class RegistrationGraphTest : ComposeTest() {
 
     lateinit var navController: TestNavHostController
 
-    @Before
+    @BeforeTest
     fun setUpNavHost() {
         composeTestRule.setContent {
             navController = TestNavHostController(LocalContext.current)

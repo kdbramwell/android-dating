@@ -8,8 +8,8 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.kamalbramwell.dating.R
 import com.kamalbramwell.dating.utils.ComposeTest
 import com.kamalbramwell.dating.utils.UiText
-import org.junit.Assert.assertEquals
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class CreateAccountScreenTest : ComposeTest() {
 

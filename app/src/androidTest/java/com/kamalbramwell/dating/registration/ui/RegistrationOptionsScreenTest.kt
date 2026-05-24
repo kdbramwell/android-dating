@@ -4,9 +4,9 @@ import androidx.compose.ui.test.performClick
 import com.kamalbramwell.dating.R
 import com.kamalbramwell.dating.ui.theme.DatingTheme
 import com.kamalbramwell.dating.utils.ComposeTest
-import org.junit.Assert.assertEquals
-import org.junit.Before
-import org.junit.Test
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class RegistrationOptionsScreenTest : ComposeTest() {
 
@@ -14,7 +14,7 @@ class RegistrationOptionsScreenTest : ComposeTest() {
     private var registerPhoneClicked = false
     private var loginClicked = false
 
-    @Before
+    @BeforeTest
     fun setUpScreen() {
         registerEmailClicked = false
         registerPhoneClicked = false
