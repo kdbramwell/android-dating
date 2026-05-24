@@ -3,14 +3,20 @@ package com.kamalbramwell.dating.navigation.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +31,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.kamalbramwell.dating.ui.components.rememberBrandGradient
 import com.kamalbramwell.dating.ui.theme.defaultContentPadding
+import com.kamalbramwell.dating.ui.theme.defaultNavBarHeight
+import com.kamalbramwell.dating.ui.theme.defaultNavIconSize
 import com.kamalbramwell.dating.ui.theme.defaultShadowElevation
 import com.kamalbramwell.dating.utils.UiText
 
@@ -43,25 +51,30 @@ fun DatingNavigationBar(
         enter = slideInVertically(initialOffsetY = { it }),
         exit = slideOutVertically(targetOffsetY = { it })
     ) {
-        NavigationBar(
-            modifier = modifier,
-            containerColor = Color.Transparent
+        Surface(
+            color =  Color.Transparent,
+            modifier = modifier
         ) {
-            Spacer(Modifier.weight(1f))
-
-            for (tab in tabs) {
-                TopLevelDestination(
-                    tab = tab,
-                    isSelected = selectedTab == tab,
-                    onClick = {
-                        selectedTab = tab
-                        navigateToRoute(tab.route)
-                    },
-                    modifier = Modifier.weight(1f)
-                )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .windowInsetsPadding(NavigationBarDefaults.windowInsets)
+                    .height(defaultNavBarHeight)
+                    .selectableGroup(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                for (tab in tabs) {
+                    TopLevelDestination(
+                        tab = tab,
+                        isSelected = selectedTab == tab,
+                        onClick = {
+                            selectedTab = tab
+                            navigateToRoute(tab.route)
+                        }
+                    )
+                }
             }
-
-            Spacer(Modifier.weight(1f))
         }
     }
 }
@@ -79,7 +92,7 @@ private fun TopLevelDestination(
         IconButton(
             onClick = onClick,
             modifier = Modifier
-                .size(46.dp)
+                .size(defaultNavIconSize)
                 .shadow(if (isSelected) defaultShadowElevation else 0.dp)
                 .drawBehind {
                     if (isSelected) drawRoundRect(
