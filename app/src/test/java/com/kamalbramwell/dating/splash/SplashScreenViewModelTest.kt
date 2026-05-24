@@ -4,8 +4,8 @@ import com.kamalbramwell.dating.auth.data.FakeAuthDataSource
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class SplashScreenViewModelTest {
 
